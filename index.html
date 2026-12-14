@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DDAI Intern Workspace • Executive Portal</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Enterprise Top Navbar -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="brand-logo">AI</div>
+        <div>
+          <span class="brand-title">DDAI Workspace</span>
+          <span class="brand-sub">Digital & AI Intern Portal</span>
+        </div>
+      </div>
+      <div class="nav-right">
+        <span class="live-dot"></span>
+        <span id="live-clock" class="nav-clock">12:00 PM</span>
+        <button id="theme-toggle" class="theme-btn" title="Toggle Dark Mode">🌙</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="dashboard-container">
+    <!-- Hero Greeting Row -->
+    <div class="hero-section">
+      <div>
+        <h1 id="greeting">Good Afternoon, Areena</h1>
+        <p id="current-date" class="subtitle">Loading schedule...</p>
+      </div>
+      <div class="hero-pill">
+        <span>Role:</span> <strong>Digital & AI Intern</strong>
+      </div>
+    </div>
+
+    <!-- 3-Column Executive KPI Row -->
+    <section class="kpi-grid">
+      <!-- KPI 1: Weather -->
+      <div class="kpi-card">
+        <div class="kpi-label">KUALA LUMPUR WEATHER</div>
+        <div class="kpi-value" id="weather-temp">--°C</div>
+        <div class="kpi-meta" id="weather-desc">Syncing live telemetry...</div>
+      </div>
+
+      <!-- KPI 2: Task Completion -->
+      <div class="kpi-card">
+        <div class="kpi-label">DELIVERABLES PROGRESS</div>
+        <div class="kpi-value" id="progress-text">0%</div>
+        <div class="progress-bar-bg">
+          <div id="progress-fill" class="progress-bar-fill"></div>
+        </div>
+      </div>
+      
+      <!-- KPI 3: Internship Countdown Tracker -->
+       <div class="kpi-card">
+        <div class="kpi-label">INTERNSHIP COUNTDOWN</div>
+        <div class="kpi-value" id="intern-days-left">-- Days Left</div>
+        <div class="kpi-meta" id="intern-progress-meta">Calculating timeline...</div>
+        <div class="progress-bar-bg">
+            <div id="intern-progress-fill" class="progress-bar-fill"></div>
+        </div>
+    </div>
+
+    </section>
+
+    <!-- Main 2-Column Bento Workspace -->
+    <main class="grid-layout">
+      <!-- Left Column: Task Tracker -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2>Daily Deliverables</h2>
+            <p class="card-sub">Track assigned tasks and sprint action items</p>
+          </div>
+        </div>
+
+        <form id="task-form" class="input-group">
+          <input type="text" id="task-input" placeholder="Add new deliverable..." required />
+          <button type="submit" class="btn-primary">+ Add</button>
+        </form>
+
+        <ul id="task-list" class="task-list"></ul>
+      </section>
+
+      <!-- Right Column: Logbook Jotter & AI Prompt Launcher -->
+      <div class="right-stack">
+        <!-- Logbook Quick-Jotter -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2>Logbook Activity Jotter</h2>
+              <p class="card-sub">Auto-saved locally for end-of-day reporting</p>
+            </div>
+            <span id="save-status" class="status-saved">● Saved</span>
+          </div>
+          <textarea id="logbook-notes" rows="4" placeholder="- Attended alignment meeting...&#10;- Extracted Cost Center & RJO no. into Excel..."></textarea>
+          <div class="card-actions">
+            <button type="button" id="copy-notes-btn" class="btn-secondary">Copy to Clipboard</button>
+            <button type="button" id="clear-notes-btn" class="btn-ghost">Clear</button>
+          </div>
+        </section>
+
+        <!-- Enterprise AI Prompt Quick-Launcher -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2>AI Prompt Library</h2>
+              <p class="card-sub">One-click templates for Copilot & Gemini</p>
+            </div>
+          </div>
+          <div class="prompt-grid">
+            <button class="prompt-btn" onclick="copyPrompt('meeting')">
+              <div>
+                <strong>Meeting Minutes Summarizer</strong>
+                <span>Key updates, decisions & action items</span>
+              </div>
+              <span class="copy-tag">Copy</span>
+            </button>
+            <button class="prompt-btn" onclick="copyPrompt('logbook')">
+              <div>
+                <strong>Polytechnic Logbook Formatter</strong>
+                <span>Structure into Title, Activity & Conclusion</span>
+              </div>
+              <span class="copy-tag">Copy</span>
+            </button>
+            <button class="prompt-btn" onclick="copyPrompt('excel')">
+              <div>
+                <strong>Chargeback Data Extractor</strong>
+                <span>Parse Cost Center, RJO No. & Release Status</span>
+              </div>
+              <span class="copy-tag">Copy</span>
+            </button>
+          </div>
+          <div id="toast" class="toast">✓ Prompt copied to clipboard</div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
